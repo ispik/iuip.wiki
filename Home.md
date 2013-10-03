@@ -1,2 +1,2 @@
 Welcome to the iuip wiki!
-[aaa](Usługa-REST-do-uwierzytelniania-użytkowników)
+[aaa](Usługa REST do uwierzytelniania użytkowników)
