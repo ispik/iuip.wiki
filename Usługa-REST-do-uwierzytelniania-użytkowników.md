@@ -182,6 +182,3 @@ W przypadku gdy token jest niewżny zwracana jest pusta odpowiedź.
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <response xmlns="http://iuip.ispik.pl/rest/login/logout/1.0.0"/>
 {code}
-
-
-
