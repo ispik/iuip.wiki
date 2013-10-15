@@ -1,3 +1,4 @@
 [[Usługa REST do uwierzytelniania użytkowników]] <BR>
 [[Selekcja wszystkich obiektów na konkretnej warstwie]]<BR>
-[[Pobranie obiektów w ustanowionej selekcji]]
+[[Pobranie obiektów w ustanowionej selekcji]]<br>
+[[Wywołanie mapy ze zbliżeniem na konkretny obiekt z jego jednoczesnym podświetleniem]]
