@@ -1,17 +1,16 @@
 ## Usługa pobierania informacji o dostępnych warstwach
 ### Opis
+Informacja o dostępnych warstwach na serwerze odbywa się w dwóch etapach:
+I etap - użytkownik otrzymuje informację o warstwach, które znajdują się w puli dostępnych warstw 
+         dla żadanego użytkownika
 
-Dodawanie warstw do mapy z punktu widzenia oprogramowania realizowane będzie w dwóch etapach:
-I etap - użytkownik wskazuje warstwy, które chce dodać z puli dostępnych warstw 
-         dla zadanego użytkownika
+II etap - pobranie szczegółowych informacji wskazanych warstw 
 
-II etap - aby możliwym było dodanie wskazanych warstw do mapy należy pobrać ich szczegółowe 
-          informacje
 
-Zakłada się, że usługa pobrania dostępnych warstw będzie dostępna pod adresem:  
+Usługa pobrania dostępnych warstw jest dostępna pod adresem:  
  *`/rest/service/layerList.json`*
 
-Natomiast usługa pobrania szczegółowych informacji warstw będzie dostępna pod adresem
+Natomiast usługa pobrania szczegółowych informacji warstw jest dostępna pod adresem
  *`/rest/service/layerDetails.json`*
 
 ### Żądanie - lista dostępnych warstw
@@ -70,7 +69,7 @@ Przykład 'błędnej' odpowiedzi (tzn. z komunikatem o błędzie)
 ```json
 {
     "success": false,
-    "message": "Coś się popsuło!"
+    "message": "Błąd podczas generowania odpowiedzi!"
 }
 ```
 
