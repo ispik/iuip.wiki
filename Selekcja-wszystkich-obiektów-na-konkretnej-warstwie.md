@@ -1,5 +1,3 @@
-## Selekcja wszystkich obiektów na konkretnej warstwie
-
 ### Wywołanie usługi protokołem POST:
 
 *`<adres serwera>/app-gpt-configurator/rest/service/find/selection/logic.json`*
