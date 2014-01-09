@@ -1,7 +1,8 @@
 ### Żądanie GET
 
-*`<adres serwera>/app-gpt-configurator/rest/service/find/selection/selectedObjectsPage.json?projection=EPSG:2177&page=1&start=0&limit=150&filter=[{"property":"layer_id","value":5334}]`*
-
+*`<adres serwera>/app-gpt-configurator/rest/service/find/selection/
+selectedObjectsPage.json?projection=EPSG:2177&page=1&start=0&limit=150&filter=
+[{"property":"layer_id","value":5334}] &sort=[{"property":"MJS_D","direction":"ASC"}]`*
 gdzie:
 
 + `projection` - *projekcja w jakiej mają być zwracana geometria obiektów; wartość stała*
@@ -12,9 +13,12 @@ gdzie:
 
 + `limit` - *liczba zwracanych obiektówna stronę*
 
-+ `filter` - *dodatkowe filtrowanie wyników w przypadku ustanowienia selekcji na kilku warstwach*
++ `sort` - *sortowanie wyników poprzez wskazanie atrybutu i rodzajus sortowania rosnąco lub malejąco ASC i DESC*
++ `filter` - *dodatkowe filtrowanie wyników przez wskazanie warstwy id warswty z której nają być pobierane dane oraz definiowanie filtrów na dane*
 
-+ `{"property":"layer_id","value":5334}` - *filtr wskazujący warstwę z której pobierane są obekty; wartość stała*
++ `{"property":"layer_id","value":5334}` - *filtr wskazujący identyfikator numeryczny warstwy z której pobierane mają być obiekty*
+
++ `{"type":"string","value":"Kalisz","property":"MJS_D"}` - *filtr definiujący jakie warości atrybutu muszą spełniać zwracane obiekty znajdujące się we wcześniej ustanowionej selekcji*
 
 
 ### Odpowiedź:
