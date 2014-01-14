@@ -13,7 +13,7 @@ gdzie:
 
 + `limit` - *liczba zwracanych obiektówna stronę*
 
-+ `sort` - *sortowanie wyników poprzez wskazanie atrybutu i rodzajus sortowania rosnąco lub malejąco ASC i DESC*
++ `sort` - *sortowanie wyników poprzez wskazanie atrybutu i rodzaju sortowania rosnąco lub malejąco ASC i DESC. Isnieje mozliwośc sortowania po dwóch atrybutach*
 + `filter` - *dodatkowe filtrowanie wyników przez wskazanie warstwy id warswty z której nają być pobierane dane oraz definiowanie filtrów na dane*
 
 + `{"property":"layer_id","value":5334}` - *filtr wskazujący identyfikator numeryczny warstwy z której pobierane mają być obiekty*
