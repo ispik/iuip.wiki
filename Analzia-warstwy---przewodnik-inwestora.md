@@ -35,7 +35,7 @@ Element `attributes` powienien zawierać następujące elementy:
 + `type` - *typ atrybutu [int]*
 + `uniqueValue` - *true/false - informacja czy dla atrybutu jest zdefiniowany słownik wartości*
 
-Parametr `uniqueValue` w momecie gdy przybierze postać true należy odpytać się kolejnym żądaniem o wartości słownika.
+Parametr `uniqueValue` w monecie gdy przybierze postać true oznacza to ze dostępne są słowniki unikalnych wartości które można odpytać kolejnym żądaniem.
 
 Przykład poprawnej odpowiedzi:
 
