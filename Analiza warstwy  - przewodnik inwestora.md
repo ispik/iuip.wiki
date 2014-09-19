@@ -1,7 +1,7 @@
 ## Usługa analizy warstwy
 ### Założenia
 
-Usługa analizy warstwy zwraca skonfigurowaną warstwę do dalszych analiz łacznie z atrybutami
+Usługa analizy warstwy zwraca skonfigurowaną warstwę do dalszych analiz łącznie z atrybutami
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/layerAnalize/searchConfig.json`*
@@ -64,9 +64,9 @@ Przykład poprawnej odpowiedzi:
 
 ```
 
-### Założenia żądnia o słowniki atrybutów
+### Założenia żądania o słowniki atrybutów
 
-Usługa żądania o słowniki pzowoala na otzrymanie listy dopuszczalnych wartości dla atrybutu
+Usługa żądania o słowniki pozwala na otrzymanie listy dopuszczalnych wartości dla atrybutu
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/find/getAttributeDistinct.json`*
@@ -74,7 +74,7 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 ### Żądnie o słowniki atrybutu
 
-Atrybuty posiadające zdefiniwoane słowniki "uniqueValue": true należy odpytać o wartosci tych słowników
+Atrybuty posiadające zdefiniowane słowniki "uniqueValue": true należy odpytać o wartości tych słowników
 
 Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi parametrami:
 
@@ -94,8 +94,8 @@ następujące informacje:
 + `diztinctResults` - *tablica zawierająca wartosci słownika*
 + `message": "OK"` - *niewiadomo dlaczego powtórzenie że wszystko jest OK*
 
-Element `diztinctResults` powienien zawierać następujące elementy:
-+ `value` - *koeljne pozycje słownika*
+Element `diztinctResults` powinien zawierać następujące elementy:
++ `value` - *kolejne pozycje słownika*
 
 Przykład poprawnej odpowiedzi:
 
