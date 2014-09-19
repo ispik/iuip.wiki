@@ -1,6 +1,3 @@
-Analzia warstwy - przewodnik inwestora - specyfikacjia
-================================
-
 ## Usługa analizy warstwy
 ### Założenia
 
