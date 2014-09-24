@@ -26,7 +26,7 @@ W odpowiedzi na żądanie serwis odeśle dane zapisane w formacie `JSON` zawiera
 następujące informacje:
 
 
-+ `success`= "true" - flaga oznaczająca, że żądanie powiodło się [boolean]
++ `success` - flaga oznaczająca, że żądanie powiodło się [boolean]
 + `count` - liczba wartości słownika [int]
 + `values` - tablica zawierająca wartości słownika
 + `message` - ewentualna przyczyna błędu
