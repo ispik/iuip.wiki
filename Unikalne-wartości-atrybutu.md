@@ -1,7 +1,7 @@
 ## Usługa pobierania unikalnych wartości atrybutu 
 ### Założenia
 
-Sewrwis pozwala na pobieranie unikalnych wartości wkazanego atrybutu. Serwis przydatny we wszelkiego rodzaju wyszukiwarkach danych. 
+Serwis pozwala na pobieranie unikalnych wartości wskazanego atrybutu. Serwis przydatny we wszelkiego rodzaju wyszukiwarkach danych. 
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/find/attributes/getValues.json`*
@@ -12,8 +12,8 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi parametrami:
 
-+ `LeyerId` - *identyfikator warstwy w konkternym profilu lub w całym GPT *
-+ `attributeId` - *identyfikator tekstowy atrybutu z warstwy [string], dlaktórego mają zostać zwrócone wyniki*
++ `LeyerId` - *identyfikator warstwy w konkretnym profilu lub w całym GPT *
++ `attributeId` - *identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki*
 
 
 
@@ -28,7 +28,7 @@ następujące informacje:
 
 + `success`= "true" - *flaga oznaczająca, że żądanie powiodło się [boolean]*
 + `count` - *liczba wartości słownika [int]*
-+ `distinctResults` - *tablica zawierająca wartosci słownika*
++ `values` - *tablica zawierająca wartości słownika*
 + `message` - *ewentualna przyczyna błędu*
 
 Element `diztinctResults` powinien zawierać następujące elementy:
@@ -39,7 +39,7 @@ Przykład poprawnej odpowiedzi:
 ```json
     {
        "success": true,
-	   "count":2
+       "count":2
        "values":
        [
            {
