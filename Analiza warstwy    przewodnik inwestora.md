@@ -91,8 +91,8 @@ W odpowiedzi na żądanie serwis odeśle dane zapisane w formacie `JSON` zawiera
 następujące informacje:
 
 + `success`= "true" - *flaga oznaczająca, że żądanie powiodło się [boolean]*
-+ `diztinctResults` - *tablica zawierająca wartosci słownika*
-+ `message": "OK"` - *niewiadomo dlaczego powtórzenie że wszystko jest OK*
++ `diztinctResults` - *tablica zawierająca wartości słownika*
++ `message` - *ewentualna przyczyna błędu*
 
 Element `diztinctResults` powinien zawierać następujące elementy:
 + `value` - *kolejne pozycje słownika*
