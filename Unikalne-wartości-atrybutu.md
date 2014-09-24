@@ -13,7 +13,8 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi parametrami:
 
 + `LeyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
-+ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki
++ `attributeIdValues` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki
++ `attributeIdFiltr` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zawężać listę unikalnych wartości dla atrybutu attributeIdValues
 
 
 
