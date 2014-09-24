@@ -12,8 +12,8 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi parametrami:
 
-+ `LeyerId` - *identyfikator warstwy w konkretnym profilu lub w całym GPT *
-+ `attributeId` - *identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki*
++ `LeyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
++ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki
 
 
 
@@ -26,10 +26,10 @@ W odpowiedzi na żądanie serwis odeśle dane zapisane w formacie `JSON` zawiera
 następujące informacje:
 
 
-+ `success`= "true" - *flaga oznaczająca, że żądanie powiodło się [boolean]*
-+ `count` - *liczba wartości słownika [int]*
-+ `values` - *tablica zawierająca wartości słownika*
-+ `message` - *ewentualna przyczyna błędu*
++ `success`= "true" - flaga oznaczająca, że żądanie powiodło się [boolean]
++ `count` - liczba wartości słownika [int]
++ `values` - tablica zawierająca wartości słownika
++ `message` - ewentualna przyczyna błędu
 
 Element `diztinctResults` powinien zawierać następujące elementy:
 + `value` - *kolejne pozycje słownika*
