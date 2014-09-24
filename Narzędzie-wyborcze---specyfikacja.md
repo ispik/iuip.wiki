@@ -27,33 +27,33 @@ następujące informacje:
 + `addressElect` - *konfiguracja wyszukiwarki wyborczej po adresach*
 + `peselElect` - *konfiguracja wyszukiwarki wyborczej po adresach*
 
-Element `addressElect` powienien zawierać następujące elementy:
+Element `addressElect` powinien zawierać następujące elementy:
 
-+ `layerId` - *identyfikator warswty adresów z przypisaną komisją w porfilu lub w całym GPT *
++ `layerId` - *identyfikator warstwy adresów z przypisaną komisją w profilu lub w całym GPT *
 + `attributes`- *tablica zawierająca informacje o atrybutach wybranych do wyszukiwarki komisji wyborczej* 
 
-Element `attributes` powienien zawierać następujące elementy:
+Element `attributes` powinien zawierać następujące elementy:
 
 + `id` - *identyfikator numeryczny z konfiguracji*
-+ `category` - *kategoria atrybutu dopyszczale wartości to: municipality, cities, street, streetnumber*
++ `category` - *kategoria atrybutu dopuszczalne wartości to: municipality, cities, street, streetnumber*
 + `attributeId` - *identyfikator tekstowy atrybutu z warstwy [string]*
-+ `nativeIsdpId` - *identyfikator tekstowy atrybutu z warstwy prezentowany użytkwonikowi [string]*
++ `nativeIsdpId` - *identyfikator tekstowy atrybutu z warstwy prezentowany użytkownikowi [string]*
 + `type` - *typ bazodanowy atrybutu [string]*
-+ `description` - *opis pola wprowadzony w konfiguarcji atrybutu*
++ `description` - *opis pola wprowadzony w konfiguracji atrybutu*
 
-Element `peselElect` powienien zawierać następujące elementy:
+Element `peselElect` powinien zawierać następujące elementy:
 
-+ `layerId` - *identyfikator warswty z danymi PESEL posiadającymi przypisaną komisję w porfilu lub w całym GPT *
++ `layerId` - *identyfikator warstwy z danymi PESEL posiadającymi przypisaną komisję w profilu lub w całym GPT *
 + `attributes`- *tablica zawierająca informacje o atrybutach wybranych do wyszukiwarki komisji wyborczej* 
 
-Element `attributes` powienien zawierać następujące elementy:
+Element `attributes` powinien zawierać następujące elementy:
 
 + `id` - *identyfikator numeryczny z konfiguracji*
-+ `category` - *kategoria atrybutu dopyszczale wartości to: pesel*
++ `category` - *kategoria atrybutu dopuszczale wartości to: pesel*
 + `attributeId` - *identyfikator tekstowy atrybutu z warstwy [string]*
-+ `nativeIsdpId` - *identyfikator tekstowy atrybutu z warstwy prezentowany użytkwonikowi [string]*
++ `nativeIsdpId` - *identyfikator tekstowy atrybutu z warstwy prezentowany użytkownikowi [string]*
 + `type` - *typ bazodanowy atrybutu [string]*
-+ `description` - *opis pola wprowadzony w konfiguarcji atrybutu*
++ `description` - *opis pola wprowadzony w konfiguracji atrybutu*
 
 
 Przykład poprawnej odpowiedzi:
