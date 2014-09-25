@@ -162,7 +162,7 @@ Element `attributes` powinien zawierać następujące elementy:
 Przykładowe żądanie:
 [.../rest/service/Elect/searchCommision.json?
 
-json```
+```
 {
        "addressElect":
            {
