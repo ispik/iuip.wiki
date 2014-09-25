@@ -235,4 +235,4 @@ Przykład poprawnej odpowiedzi:
 	   "layerId": "12345",
        "commisionElect":
            {
- 
+```
