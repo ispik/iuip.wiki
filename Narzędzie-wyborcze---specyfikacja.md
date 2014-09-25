@@ -60,7 +60,7 @@ Element `attributes` powinien zawierać następujące elementy:
 Przykład poprawnej odpowiedzi:
 
 
-json```
+```
 {
        "success": true,
        "addressElect":
