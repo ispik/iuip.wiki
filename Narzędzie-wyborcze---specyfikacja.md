@@ -48,7 +48,7 @@ Przykład poprawnej odpowiedzi:
 ```json
 {
     "success": true,
-    "message": true,
+    "message": "OK",
     "data": [
         {
             "id": 1,
@@ -97,8 +97,9 @@ Przykład poprawnej odpowiedzi:
 
 Realizowane będzie poprzez wysłanie żądania `HTTP POST` z następującymi parametrami:
 
-+ `layerId` - tablica zawierająca informacje o wartościach atrybutów do wyszukiwania 
++ `layerId` - [int] identyfikator warstwy po której będą wyszukiwane komisje
 + `attributes` - tablica zawierająca informacje o wartościach atrybutów wprowadzonych w wyszukiwarce
++ `projection` -układ współrzędnych w jakim chcemy uzyskać odpowiedź
 
 Element `attributes` powinien zawierać następujące elementy:
 
@@ -114,6 +115,7 @@ Przykładowe żądanie:
 ```json
 {
                "layerId": 65514,
+               "projection": "EPSG:2177",
 		"attributes":
 			[
 			   {
@@ -146,8 +148,11 @@ Przykładowe żądanie:
 W odpowiedzi na żądanie serwis odeśle dane informacje o komisji wyborczej zapisane w formacie `JSON` zawierające
 następujące informacje:
 
-+ `success [boolean]`= true - *flaga oznaczająca, że żądanie powiodło się*
-+ `commisionElect` - *konfiguracja wyszukiwarki wyborczej po adresach*
++ `success [boolean]`= true - flaga oznaczająca, że żądanie powiodło się
++ `layerId` - tablica zawierająca informacje o wartościach atrybutów do wyszukiwania 
++ `count` - liczba wyników spełniających kryteria 
++ `data` - konfiguracja wyszukiwarki wyborczej po adresach
++ `message` - ewentualna przyczyna błędu
 
 
 Przykład poprawnej odpowiedzi:
@@ -156,7 +161,28 @@ Przykład poprawnej odpowiedzi:
 ```
 {
        "success": true,
-	   "layerId": "12345",
-       "commisionElect":
-           {
+       "layerId": "12345",
+       "count": 1,
+       "message": "OK",
+       "projection": "EPSG:2177",
+       "data": [
+        {
+              "attributeId": "NR_KOM",
+              "value": 4,
+              "nativeIsdpId": "Komisja",
+              "type": "STRING",
+              "description": "Numer komisji" ,             
+              "bounds":
+          {
+                "minx": 6567499.44785041,
+                "miny": 5582315.04758488,
+                "maxx": 6567499.44785041,
+                "maxy": 5582315.04758488
+            }
+              
+          }
+]
+}
+
+
 ```
