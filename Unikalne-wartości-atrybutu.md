@@ -4,7 +4,7 @@
 Serwis pozwala na pobieranie unikalnych wartości wskazanego atrybutu. Serwis przydatny we wszelkiego rodzaju wyszukiwarkach danych. 
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
- *`/rest/service/find/attributes/getValues.json`*
+ *`/rest/service/find/attributes/unique.json`*
 
 ## Opis interfejsu usługi
 
@@ -12,28 +12,25 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 Realizowane będzie poprzez wysłanie żądania `HTTP POST' następującymi parametrami:
 
-+ `LeyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
-+ `attributeIdValues` - , dla którego mają zostać zwrócone wyniki
-+ `attributeIdFiltr` - tablica zawierająca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają być zawężone wyniki
++ `leyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
++ `attributeId` - , dla którego mają zostać zwrócone wyniki
++ `conditions` - tablica zawierająca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają być zawężone wyniki
 
 
-Element `attributeIdFiltr` powinien zawierać następujące elementy:
+Element `conditions` powinien zawierać następujące elementy:
 + `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
-+ `operand` - operator do zastosowania przy zapytaniu dozwolone wartości: like
-+ `type` - typ bazodanowy atrybutu
++ `value` - wartość atrybutu który spowoduje zawężenie listy wyników. Jeśli wartość zostanie podana ze znakiem % zostanie użyty operator like jeśli natomiast wartość będzie bez znaku % to użytyzostanie operator =
 
 Przykładowe żądanie:
-[.../rest/service/find/attributes/getValues.json?
+[.../rest/service/find/attributes/unique.json?
 ```json
 {
     "layerId": "301728",
-	"attributeIdValues" : "NAZWA",
-	"attributeIdFiltr": [
+	"attributeId" : "NAZWA",
+	"conditions": [
 			{
                 "attributeId": "NUMER",
-                "operationCode": "like",
-                "operand": "%Mickie%",
-                "type": "string"
+                "value": "%Mickie%"
             }
         ]
     }
