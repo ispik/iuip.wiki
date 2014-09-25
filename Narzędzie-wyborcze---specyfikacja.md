@@ -171,7 +171,8 @@ Przykład poprawnej odpowiedzi:
               "value": 4,
               "nativeIsdpId": "Komisja",
               "type": "STRING",
-              "description": "Numer komisji" ,             
+              "description": "Numer komisji" ,
+              "fid":"urn:uuid:f8e4765e-f669-4f57-e040-a8c03704355b",            
               "bounds":
           {
                 "minx": 6567499.44785041,
