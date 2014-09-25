@@ -1,12 +1,13 @@
 ## Usługa narzędzia wyborczego
 ### Założenia
 
-Narzędzie wyborcze pozwala na wyszukiwanie komisji wyborczej po adresie zameldowania i/lub po numerze PESEL. Może działać zarówno z poziomu mapy jak i z wywołania zewnętrznego 
+Narzędzie wyborcze pozwala na wyszukiwanie komisji wyborczej po adresie zameldowania i/lub po numerze PESEL. Może działać zarówno z poziomu mapy jak i z wywołania zewnętrznego.
+Sposób działania narzedzia od strony klienta jest dwuetapowy, najpier należy odpytać o konfigurację, póżniej na tej podstawie wywołać wyszukiwanie
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/Elect/searchConfig.json`*
 
-## Opis interfejsu usługi
+## Opis konfiguracji interfejsu usługi
 
 ### Żądanie
 
@@ -59,7 +60,7 @@ Element `attributes` powinien zawierać następujące elementy:
 Przykład poprawnej odpowiedzi:
 
 
-```
+json```
 {
        "success": true,
        "addressElect":
@@ -121,3 +122,117 @@ Przykład poprawnej odpowiedzi:
 ```	   
 
 
+
+## Opis żadania wyszukiwania komisji
+
+### Żądanie
+
+Realizowane będzie poprzez wysłanie żądania `HTTP POST` z następującymi parametrami:
+
++ `addressElect` - tablica zawierająca informacje o wartościach atrybutów wprowadzonych w wyszukiwarce komisji wyborczej 
++ `peselElect` - tablica zawierająca informacje o wartościach atrybutów wprowadzonych w wyszukiwarce PESEL
+
+Element `addressElect` powinien zawierać następujące elementy:
+
++ `layerId` - [int] identyfikator warstwy adresów z przypisaną komisją w profilu lub w całym GPT
++ `attributes`- *tablica zawierająca wartosci o atrybutach wybranych do wyszukiwarki komisji wyborczej* 
+
+Element `attributes` powinien zawierać następujące elementy:
+
++ `id` - identyfikator numeryczny z konfiguracji
++ `category` - kategoria atrybutu dopuszczalne wartości to: municipality, cities, street, streetnumber
++ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
++ `operationCode` - typ bazodanowy atrybutu [string]
+
+
+Element `peselElect` powinien zawierać następujące elementy:
+
++ `layerId` - [int] identyfikator warstwy adresów z przypisaną komisją w profilu lub w całym GPT
++ `attributes`- tablica zawierająca wartosci o atrybutach wybranych do wyszukiwarki PESEL 
+
+Element `attributes` powinien zawierać następujące elementy:
+
++ `id` - identyfikator numeryczny z konfiguracji
++ `category` - kategoria atrybutu dopuszczalne wartości to: municipality, cities, street, streetnumber
++ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
++ `operationCode` - typ bazodanowy atrybutu [string]
+
+
+
+Przykładowe żądanie:
+[.../rest/service/Elect/searchCommision.json?
+
+json```
+{
+       "addressElect":
+           {
+               "layerId": 65514,
+			   "attributes":
+			[
+			   {
+				   "id": 65514,
+				   "category" : "municipality",
+				   "attributeId": "GMINA",
+				   "operationCode": "like",
+				   "operand": "Sosonowiec"
+			   },
+			   {
+				   "id": 65534,
+				   "category" : "cities",
+				   "attributeId": "MIEJSC",
+				   "operationCode": "like",
+				   "operand": "Sosonowiec"
+			   },
+			   {
+				   "id": 65512,
+				   "category" : "street",
+				   "attributeId": "ULICA",
+				   "operationCode": "like",
+				   "operand": "Mickiewicza"
+			   },
+			   {
+				   "id": 65598,
+				   "category" : "streetnumber",
+				   "attributeId": "NR_BUD",
+				   "operationCode": "like",
+				   "operand": "1"
+			   }
+			]
+		},	
+		"peselElect":
+           {
+               "layerId": 65123,
+			   "attributes":
+			[
+			   {
+				   "id": 65323,
+				   "category" : "pesel",
+				   "attributeId": "PESEL",
+				   "operationCode": "like",
+				   "operand": "12345678911"
+			   }
+		]
+		}		
+	}
+```
+
+
+### Odpowiedź
+
+W odpowiedzi na żądanie serwis odeśle dane informacje o komisji wyborczej zapisane w formacie `JSON` zawierające
+następujące informacje:
+
++ `success [boolean]`= true - *flaga oznaczająca, że żądanie powiodło się*
++ `commisionElect` - *konfiguracja wyszukiwarki wyborczej po adresach*
+
+
+Przykład poprawnej odpowiedzi:
+
+
+```
+{
+       "success": true,
+	   "layerId": "12345",
+       "commisionElect":
+           {
+ 
