@@ -10,11 +10,11 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 ### Żądanie
 
-Realizowane będzie poprzez wysłanie żądania `HTTP POST następującymi parametrami:
+Realizowane będzie poprzez wysłanie żądania `HTTP POST' następującymi parametrami:
 
 + `LeyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
 + `attributeIdValues` - , dla którego mają zostać zwrócone wyniki
-+ `attributeIdFiltr` - tablica zawierajaca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają byćzawężone wyniki
++ `attributeIdFiltr` - tablica zawierająca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają być zawężone wyniki
 
 
 Element `attributeIdFiltr` powinien zawierać następujące elementy:
@@ -51,7 +51,7 @@ następujące informacje:
 + `values` - tablica zawierająca wartości słownika
 + `message` - ewentualna przyczyna błędu
 
-Element `diztinctResults` powinien zawierać następujące elementy:
+Element `values` powinien zawierać następujące elementy:
 + `value` - *kolejne pozycje słownika*
 
 Przykład poprawnej odpowiedzi:
