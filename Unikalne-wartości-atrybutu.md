@@ -10,16 +10,35 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 ### Żądanie
 
-Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi parametrami:
+Realizowane będzie poprzez wysłanie żądania `HTTP POST następującymi parametrami:
 
 + `LeyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
-+ `attributeIdValues` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zostać zwrócone wyniki
-+ `attributeIdFiltr` - identyfikator tekstowy atrybutu z warstwy [string], dla którego mają zawężać listę unikalnych wartości dla atrybutu attributeIdValues
++ `attributeIdValues` - , dla którego mają zostać zwrócone wyniki
++ `attributeIdFiltr` - tablica zawierajaca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają byćzawężone wyniki
 
 
+Element `attributeIdFiltr` powinien zawierać następujące elementy:
++ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
++ `operand` - operator do zastosowania przy zapytaniu dozwolone wartości: like
++ `type` - typ bazodanowy atrybutu
 
 Przykładowe żądanie:
-[.../rest/service/find/attributes/getValues.json?LeyerId=66045&attributeId=NAZWA](http://msip.kalisz.pl/app-gpt-configurator/rest/service/find/attributes/getValues.json?LeyerId=66045&attributeId=NAZWA)
+[.../rest/service/find/attributes/getValues.json?
+```json
+{
+    "layerId": "301728",
+	"attributeIdValues" : "NAZWA",
+	"attributeIdFiltr": [
+			{
+                "attributeId": "NUMER",
+                "operationCode": "like",
+                "operand": "%Mickie%",
+                "type": "string"
+            }
+        ]
+    }
+```
+
 
 ### Odpowiedź
 
