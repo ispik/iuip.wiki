@@ -19,7 +19,7 @@ Realizowane będzie poprzez wysłanie żądania `HTTP POST' następującymi para
 
 Element `conditions` powinien zawierać następujące elementy:
 + `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
-+ `value` - wartość atrybutu który spowoduje zawężenie listy wyników. Jeśli wartość zostanie podana ze znakiem % zostanie użyty operator like jeśli natomiast wartość będzie bez znaku % to użytyzostanie operator =
++ `value` - wartość atrybutu który spowoduje zawężenie listy wyników. Jeśli wartość zostanie podana ze znakiem % zostanie użyty operator like jeśli natomiast wartość będzie bez znaku % to użyty zostanie operator =
 
 Przykładowe żądanie:
 [.../rest/service/find/attributes/unique.json?
