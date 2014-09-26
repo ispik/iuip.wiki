@@ -165,7 +165,7 @@ Element `data` powinien zawierać następujące elementy:
 Przykład poprawnej odpowiedzi:
 
 
-```
+```json
 {
        "success": true,
        "layerId": "12345",
