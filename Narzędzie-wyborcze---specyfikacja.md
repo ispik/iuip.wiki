@@ -114,32 +114,31 @@ Przykładowe żądanie:
 
 ```json
 {
-               "layerId": 65514,
-               "projection": "EPSG:2177",
-		"attributes":
-			[
-			   {
-				   "id": 65514,
-				   "attributeId": "GMINA",
-				   "value": "Sosonowiec"
-			   },
-			   {
-				   "id": 65534,
-				   "attributeId": "MIEJSC",
-				   "value": "Sosonowiec"
-			   },
-			   {
-				   "id": 65512,
-				   "attributeId": "ULICA",
-				   "value": "Mickiewicza"
-			   },
-			   {
-				   "id": 65598,
-				   "attributeId": "NR_BUD",
-				   "value": "1"
-			   }
-			]		
-	}
+    "layerId": 65514,
+    "projection": "EPSG:2177",
+    "attributes": [
+        {
+            "id": 65514,
+            "attributeId": "GMINA",
+            "value": "Sosonowiec"
+        },
+        {
+            "id": 65534,
+            "attributeId": "MIEJSC",
+            "value": "Sosonowiec"
+        },
+        {
+            "id": 65512,
+            "attributeId": "ULICA",
+            "value": "Mickiewicza"
+        },
+        {
+            "id": 65598,
+            "attributeId": "NR_BUD",
+            "value": "1"
+        }
+    ]
+}
 ```
 
 
