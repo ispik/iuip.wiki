@@ -6,13 +6,7 @@ Serwis pozwala na pobieranie unikalnych wartości wskazanego atrybutu warstwy. S
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/find/attributes/unique.json`*
 
-## Opis interfejsu usługi
-
-### Żądanie
-
-Sposób przekazywania parametrów `HTTP POST'.
-Definicja żądania i odpowiedzi:
-
+## Definicja żądania i odpowiedzi
 ```xml
 <?xml version="1.0"?>
 <!-- edited with XMLSPY v5 rel. 3 U (http://www.xmlspy.com) by Grzegorz Kes (Instytut Systemow Przestrzennych i Katastralnych SA) -->
@@ -57,6 +51,11 @@ Definicja żądania i odpowiedzi:
 </xs:schema>
 ```
 
+## Opis interfejsu usługi
+
+### Żądanie
+
+Sposób przekazywania parametrów `HTTP POST', gdzie:
 
 + `layerId` - identyfikator warstwy GPT
 + `attributeId` - identyfikator natywny ISDP, z którego należy pobrać unikalne wartości [string]
