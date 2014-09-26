@@ -167,37 +167,35 @@ Przykład poprawnej odpowiedzi:
 
 ```json
 {
-       "success": true,
-       "count": 1,
-       "message": "OK",
-       "projection": "EPSG:2177",
-       "data": [
+    "success": true,
+    "count": 1,
+    "message": "OK",
+    "projection": "EPSG:2177",
+    "data": [
         {
-              "scale": 1000,
-              "layerId": "12345",
-              "fid":"urn:uuid:f8e4765e-f669-4f57-e040-a8c03704355b",
-              "centroid": {
+            "scale": 1000,
+            "layerId": "12345",
+            "fid": "urn:uuid:f8e4765e-f669-4f57-e040-a8c03704355b",
+            "centroid": {
                 "x": 2011940.512451004,
                 "y": 6757638.080365984
             },
-              "bounds":
-          {
+            "bounds": {
                 "minx": 6567499.44785041,
                 "miny": 5582315.04758488,
                 "maxx": 6567499.44785041,
                 "maxy": 5582315.04758488
-            }, 
-            "attributes":
-		[
-		 {
-                     "attributeId": "NR_KOM",
-                     "value": 4,
-                     "nativeIsdpId": "Komisja",
-                     "type": "STRING",
-                     "description": "Numer komisji"
-                  }
-               ] 
-            }
-      ]
+            },
+            "attributes": [
+                {
+                    "attributeId": "NR_KOM",
+                    "value": 4,
+                    "nativeIsdpId": "Komisja",
+                    "type": "STRING",
+                    "description": "Numer komisji"
+                }
+            ]
+        }
+    ]
 }
 ```
