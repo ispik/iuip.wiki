@@ -121,10 +121,11 @@ Przykład poprawnej odpowiedzi:
 }
 ```
 
+Przykład odpowiedzi z błędem
 ```json
-    {
-       "success": "false",
-       "message": "ISDP-9001: Atrybut \"MPD_Dx\" nie może być wykorzystany w zapytaniu gdyż nie istnieje w źródle danych."
-    }
+{
+    "success": "false",
+    "message": "ISDP-9001: Atrybut \"MPD_Dx\" nie może być wykorzystany w zapytaniu gdyż nie istnieje w źródle danych."
+}
 ```
 
