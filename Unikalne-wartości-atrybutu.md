@@ -1,7 +1,7 @@
-## Usługa pobierania unikalnych wartości atrybutu 
+## Usługa pobierania unikalnych wartości atrybutu zadanej warstwy
 ### Założenia
 
-Serwis pozwala na pobieranie unikalnych wartości wskazanego atrybutu. Serwis przydatny we wszelkiego rodzaju wyszukiwarkach danych. 
+Serwis pozwala na pobieranie unikalnych wartości wskazanego atrybutu warstwy. Serwis przydatny we wszelkiego rodzaju wyszukiwarkach danych. 
 
 Zakłada się, że usługa będzie dostępna pod adresem:  
  *`/rest/service/find/attributes/unique.json`*
@@ -10,30 +10,87 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 ### Żądanie
 
-Realizowane będzie poprzez wysłanie żądania `HTTP POST' następującymi parametrami:
+Sposób przekazywania parametrów `HTTP POST'.
+Definicja żądania i odpowiedzi:
 
-+ `leyerId` - identyfikator warstwy w konkretnym profilu lub w całym GPT
-+ `attributeId` - , dla którego mają zostać zwrócone wyniki
-+ `conditions` - tablica zawierająca identyfikatory tekstowe atrybutu z warstwy [string], dla których mają być zawężone wyniki
+```xml
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v5 rel. 3 U (http://www.xmlspy.com) by Grzegorz Kes (Instytut Systemow Przestrzennych i Katastralnych SA) -->
+<!--*********************************************************************-->
+<!-- Copyright (c) Instytut Systemów Przestrzennych i Katastralnych S.A. -->
+<!--*********************************************************************-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0">
+    <xs:element name="uniqueValuesRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="layerId" type="xs:integer"/>
+                <xs:element name="attributeId" type="xs:string"/>
+                <xs:element ref="conditions" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="uniqueValuesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+                <xs:element name="count" type="xs:int" minOccurs="0"/>
+                <xs:element ref="data" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="data">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="value" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="conditions">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="attributeId" type="xs:string"/>
+                <xs:element name="value" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
+```
 
+
++ `layerId` - identyfikator warstwy GPT
++ `attributeId` - identyfikator natywny ISDP, z którego należy pobrać unikalne wartości [string]
++ `conditions` - tablica zawierająca warunki zawężające
 
 Element `conditions` powinien zawierać następujące elementy:
-+ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
-+ `value` - wartość atrybutu który spowoduje zawężenie listy wyników. Jeśli wartość zostanie podana ze znakiem % zostanie użyty operator like jeśli natomiast wartość będzie bez znaku % to użyty zostanie operator =
++ `attributeId` - identyfikator natywny ISDP warstwy [string]
++ `value` - wartość atrybutu powodująca zawężenie wyyniku. Dopuszcza się znak % na początku bądź/i na końcu wartości. W takim przypadku zostanie wykorzystany operator LIKE. W pozostałych przypadkach użyty zostanie operator porównania =. Ignorowana jest wielkość znaków w obu przypadkach [any]
 
 Przykładowe żądanie:
 [.../rest/service/find/attributes/unique.json?
 ```json
 {
-    "layerId": "301728",
-	"attributeId" : "NAZWA",
-	"conditions": [
-			{
-                "attributeId": "NUMER",
-                "value": "%Mickie%"
-            }
-        ]
-    }
+    "layerId": 30407,
+    "attributeId": "KRG_N",
+    "conditions": [
+        {
+            "attributeId": "MPD_D",
+            "value": "DANE branżowe"
+        },
+        {
+            "attributeId": "NSZ",
+            "value": "096-211-271"
+        },
+        {
+            "attributeId": "XE",
+            "value": 0
+        },
+        {
+            "attributeId": "ULI_N",
+            "value": "Ostrowska"
+        }
+    ]
+}
 ```
 
 
