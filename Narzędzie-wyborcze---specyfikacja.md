@@ -151,8 +151,15 @@ następujące informacje:
 + `success [boolean]`= true - flaga oznaczająca, że żądanie powiodło się
 + `layerId` - tablica zawierająca informacje o wartościach atrybutów do wyszukiwania 
 + `count` - liczba wyników spełniających kryteria 
-+ `data` - konfiguracja wyszukiwarki wyborczej po adresach
++ `scale` - skala jak ma być po zbliżeniu do komisji
++ `data` - tablica zawierająca informacje o obiektach komisji wyborczej spełniającej kryteria
 + `message` - ewentualna przyczyna błędu
+
+Element `data` powinien zawierać następujące elementy:
+
++ `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
++ `value` - identyfikator tekstowy atrybutu z warstwy [string]
++ `value` - wartość atrybutu który spowoduje zawężenie listy wyników  [string]
 
 
 Przykład poprawnej odpowiedzi:
@@ -163,6 +170,7 @@ Przykład poprawnej odpowiedzi:
        "success": true,
        "layerId": "12345",
        "count": 1,
+       "scale": 1000,
        "message": "OK",
        "projection": "EPSG:2177",
        "data": [
@@ -172,17 +180,23 @@ Przykład poprawnej odpowiedzi:
               "nativeIsdpId": "Komisja",
               "type": "STRING",
               "description": "Numer komisji" ,
-              "fid":"urn:uuid:f8e4765e-f669-4f57-e040-a8c03704355b",            
+             
+
+
+              "fid":"urn:uuid:f8e4765e-f669-4f57-e040-a8c03704355b",
+              "centroid": {
+                "x": 2011940.512451004,
+                "y": 6757638.080365984
+            },
               "bounds":
           {
                 "minx": 6567499.44785041,
                 "miny": 5582315.04758488,
                 "maxx": 6567499.44785041,
                 "maxy": 5582315.04758488
-            }
-              
+            }  
           }
-]
+      ]
 }
 
 
