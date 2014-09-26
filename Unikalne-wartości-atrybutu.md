@@ -55,7 +55,9 @@ Zakłada się, że usługa będzie dostępna pod adresem:
 
 ### Żądanie
 
-Sposób przekazywania parametrów `HTTP POST', gdzie:
+Sposób przekazywania parametrów `HTTP POST'.
+
+W żądaniu przesyłany jest JSON, gdzie:
 
 + `layerId` - identyfikator warstwy GPT
 + `attributeId` - identyfikator natywny ISDP, z którego należy pobrać unikalne wartości [string]
@@ -99,12 +101,12 @@ W odpowiedzi na żądanie serwis odeśle dane zapisane w formacie `JSON` zawiera
 następujące informacje:
 
 
-+ `success` - flaga oznaczająca, że żądanie powiodło się [boolean]
++ `success` - flaga oznaczająca czy żądanie powiodło się [boolean]
 + `count` - liczba wartości słownika [int]
-+ `values` - tablica zawierająca wartości słownika
-+ `message` - ewentualna przyczyna błędu
++ `data` - tablica zawierająca unikalne wartości
++ `message` - przyczyna błędu
 
-Element `values` powinien zawierać następujące elementy:
+Element `data` powinien zawierać następujące elementy:
 + `value` - *kolejne pozycje słownika*
 
 Przykład poprawnej odpowiedzi:
@@ -113,7 +115,7 @@ Przykład poprawnej odpowiedzi:
     {
        "success": true,
        "count":2
-       "values":
+       "data":
        [
            {
                "value": "TAK"
