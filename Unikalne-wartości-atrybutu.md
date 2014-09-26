@@ -112,18 +112,11 @@ Element `data` powinien zawierać następujące elementy:
 Przykład poprawnej odpowiedzi:
 
 ```json
-    {
-       "success": true,
-       "count":2
-       "data":
-       [
-           {
-               "value": "TAK"
-           },
-           {
-               "value": "NIE"
-           }
-       ],
-       "message": "OK"
+{
+    "success": "true",
+    "count": "1",
+    "data": {
+        "value": "4502/420/84"
     }
+}
 ```
