@@ -38,7 +38,6 @@ Element `data` powinien zawierać następujące elementy:
 Element `attributes` powinien zawierać następujące elementy:
 
 + `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
-+ `nativeIsdpId` - identyfikator tekstowy atrybutu z warstwy prezentowany użytkownikowi [string]
 + `type` - typ bazodanowy atrybutu [string]
 + `description` - opis pola wprowadzony w konfiguracji atrybutu
 
@@ -58,28 +57,24 @@ Przykład poprawnej odpowiedzi:
                 {
                     "id": 65514,
                     "attributeId": "GMINA",
-                    "nativeIsdpId": "Gmina",
                     "type": "STRING",
                     "description": "Wybierz gminę"
                 },
                 {
                     "id": 65534,
                     "attributeId": "MIEJSC",
-                    "nativeIsdpId": "Miejscowość",
                     "type": "STRING",
                     "description": "Wybierz miejscowość"
                 },
                 {
                     "id": 65512,
                     "attributeId": "ULICA",
-                    "nativeIsdpId": "Ulica",
                     "type": "STRING",
                     "description": "Wybierz ulicę"
                 },
                 {
                     "id": 65598,
                     "attributeId": "NR_BUD",
-                    "nativeIsdpId": "Numer porządkowy",
                     "type": "STRING",
                     "description": "Wybierz numer budynku"
                 }
