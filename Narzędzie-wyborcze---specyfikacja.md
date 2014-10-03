@@ -105,7 +105,7 @@ Element `attributes` powinien zawierać następujące elementy:
 
 
 Przykładowe żądanie:
-[.../rest/service/elect/searchCommision.json?
+[.../rest/service/elect/searchCommision.json]
 
 ```json
 {
