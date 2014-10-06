@@ -143,17 +143,24 @@ W odpowiedzi na żądanie serwis odeśle dane informacje o komisji wyborczej zap
 następujące informacje:
 
 + `success [boolean]`= true - flaga oznaczająca, że żądanie powiodło się
-+ `layerId` - tablica zawierająca informacje o wartościach atrybutów do wyszukiwania 
 + `count` - liczba wyników spełniających kryteria 
-+ `scale` - skala jak ma być po zbliżeniu do komisji
++ `projection` - projekcja
 + `data` - tablica zawierająca informacje o obiektach komisji wyborczej spełniającej kryteria
 + `message` - ewentualna przyczyna błędu
 
 Element `data` powinien zawierać następujące elementy:
++ `scale` - skala jak ma być po zbliżeniu do komisji [string]
++ `layerId` - identyfikator warstwy [string]
++ `fid` - identyfikator obiektu [string]
++ `centroid` - centroid
++ `bounds` - bbox
++ `attributes` - tablica zawierająca wartości atrybutów
 
+Element `attributes` powinien zawierać następujące elementy:
 + `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
-+ `value` - identyfikator tekstowy atrybutu z warstwy [string]
 + `value` - wartość atrybutu który spowoduje zawężenie listy wyników  [string]
++ `type` - typ atrybutu  [string]
++ `description` - opis  [string]
 
 
 Przykład poprawnej odpowiedzi:
@@ -163,7 +170,6 @@ Przykład poprawnej odpowiedzi:
 {
     "success": true,
     "count": 1,
-    "message": "OK",
     "projection": "EPSG:2177",
     "data": [
         {
