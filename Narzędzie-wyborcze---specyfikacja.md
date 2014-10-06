@@ -184,7 +184,6 @@ Przykład poprawnej odpowiedzi:
                 {
                     "attributeId": "NR_KOM",
                     "value": 4,
-                    "nativeIsdpId": "Komisja",
                     "type": "STRING",
                     "description": "Numer komisji"
                 }
