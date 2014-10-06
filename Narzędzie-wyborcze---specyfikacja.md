@@ -30,7 +30,7 @@ następujące informacje:
 
 Element `data` powinien zawierać następujące elementy:
 
-+ `id` - identyfikator wyszukiwarki
++ `electId` - identyfikator wyszukiwarki
 + `layerId` - [int] identyfikator warstwy po której będą wyszukiwane komisje
 + `description`- opis wyszukiwarki wprowadzony w konfiguratorze przez administratora
 + `attributes`- tablica zawierająca informacje o atrybutach wybranych do wyszukiwarki 
@@ -50,7 +50,7 @@ Przykład poprawnej odpowiedzi:
     "message": "OK",
     "data": [
         {
-            "id": 1,
+            "electId": 1,
             "layerId": 65514,
             "description": "wpisz swój adres zameldowania",
             "attributes": [
@@ -93,6 +93,7 @@ Przykład poprawnej odpowiedzi:
 Realizowane będzie poprzez wysłanie żądania `HTTP POST` z następującymi parametrami:
 
 + `layerId` - [int] identyfikator warstwy po której będą wyszukiwane komisje
++ `electId` - [int] identyfikator wyszukiwarki
 + `attributes` - tablica zawierająca informacje o wartościach atrybutów wprowadzonych w wyszukiwarce
 + `projection` -układ współrzędnych w jakim chcemy uzyskać odpowiedź
 
@@ -110,6 +111,7 @@ Przykładowe żądanie:
 ```json
 {
     "layerId": 65514,
+    "electId": 1,
     "projection": "EPSG:2177",
     "attributes": [
         {
