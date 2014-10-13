@@ -17,7 +17,7 @@ Realizowane będzie poprzez wysłanie żądania `HTTP GET` z następującymi par
 
 
 Przykładowe żądanie:
-[.../rest/service/elect/searchConfig.json?profileId=66045](http://kalisz.dale.jag.ispik.pl:8080/app-gpt-configurator/rest/service/elect/searchConfig.json?profileId=20958)
+[.../rest/service/elect/searchConfig.json?profileId=20958](http://kalisz.dale.jag.ispik.pl:8080/app-gpt-configurator/rest/service/elect/searchConfig.json?profileId=20958)
 
 ### Odpowiedź
 
