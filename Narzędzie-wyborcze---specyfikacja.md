@@ -26,6 +26,7 @@ następujące informacje:
 
 + `success [boolean]`= true - flaga oznaczająca, że żądanie powiodło się
 + `data` - konfiguracja wyszukiwarek wyborczych
++ `statistics` - dane statystyczne dotyczące wyszukiwarki
 + `message` - ewentualna przyczyna błędu
 
 Element `data` powinien zawierać następujące elementy:
@@ -40,6 +41,11 @@ Element `attributes` powinien zawierać następujące elementy:
 + `attributeId` - identyfikator tekstowy atrybutu z warstwy [string]
 + `type` - typ bazodanowy atrybutu [string]
 + `description` - opis pola wprowadzony w konfiguracji atrybutu
+
+Element `statistics` powinien zawierać następujące elementy:
+
++ `count` - [int] liczba wszystkich zapytań
++ `unique` - [int] liczba unikalnych zapytań
 
 Przykład poprawnej odpowiedzi:
 
@@ -80,7 +86,11 @@ Przykład poprawnej odpowiedzi:
                 }
             ]
         }
-    ]
+    ],
+    "statistics": {
+        "count": "6",
+        "unique": "2"
+    }
 }	   
 ```	   
 
